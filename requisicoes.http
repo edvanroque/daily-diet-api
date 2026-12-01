@@ -1,0 +1,50 @@
+### Use com a extensão "REST Client" do VS Code: clique em "Send Request" acima de cada bloco.
+### Rode antes: python app.py
+
+@base = http://127.0.0.1:5000
+
+### 1) Cadastrar usuário
+POST {{base}}/user
+Content-Type: application/json
+
+{ "username": "edvan", "password": "123456" }
+
+### 2) Login (guarda o cookie da sessão)
+POST {{base}}/login
+Content-Type: application/json
+
+{ "username": "edvan", "password": "123456" }
+
+### TAREFA 1 — Registrar refeição
+POST {{base}}/meals
+Content-Type: application/json
+
+{
+  "name": "Almoço",
+  "description": "Arroz, feijão, frango grelhado e salada",
+  "date_time": "2026-12-01T12:30",
+  "in_diet": true
+}
+
+### TAREFA 4 — Listar minhas refeições
+GET {{base}}/meals
+
+### TAREFA 5 — Ver uma refeição
+GET {{base}}/meals/1
+
+### TAREFA 2 — Editar refeição (todos os campos)
+PUT {{base}}/meals/1
+Content-Type: application/json
+
+{
+  "name": "Jantar",
+  "description": "Pizza de calabresa",
+  "date_time": "2026-12-01T20:00",
+  "in_diet": false
+}
+
+### TAREFA 3 — Apagar refeição
+DELETE {{base}}/meals/1
+
+### Logout
+GET {{base}}/logout
